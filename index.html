@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stelle Athletic Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --stone: #e8ebe9;
+    --ink: #12302e;
+    --ink-soft: #3d5755;
+    --champagne: #a98d5c;
+    --paper: #f7f8f6;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--stone);
+    color: var(--ink);
+    font-family: "Jost", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 48px 28px 32px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+    gap: 64px;
+    align-items: start;
+  }
+  .brand {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    margin: 0 0 72px;
+  }
+  .brand span { color: var(--champagne); }
+  h1 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    line-height: 1.05;
+    margin: 0 0 24px;
+    max-width: 14ch;
+  }
+  .lede { font-size: 1.15rem; max-width: 40ch; color: var(--ink-soft); margin: 0 0 48px; }
+  dl { margin: 0; display: grid; grid-template-columns: 9rem 1fr; gap: 14px 24px; max-width: 520px; border-top: 1px solid var(--champagne); padding-top: 24px; }
+  dt { font-weight: 500; }
+  dd { margin: 0; color: var(--ink-soft); }
+  .chat {
+    background: var(--paper);
+    border: 1px solid #cfd6d3;
+    border-radius: 6px;
+    padding: 20px 20px 12px;
+  }
+  .chat h2 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 500;
+    font-size: 1.5rem;
+    margin: 0 0 4px;
+  }
+  .chat p { margin: 0 0 14px; color: var(--ink-soft); font-size: 0.95rem; }
+  .chat iframe { display: block; width: 100%; height: 620px; border: none; border-radius: 4px; background: #fff; }
+  footer { max-width: 1120px; margin: 0 auto; padding: 0 28px 40px; font-size: 0.85rem; color: var(--ink-soft); }
+  @media (max-width: 860px) {
+    .wrap { grid-template-columns: 1fr; gap: 40px; padding-top: 32px; }
+    .brand { margin-bottom: 40px; }
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <section>
+      <p class="brand">Stelle<span> Athletic Club</span></p>
+      <h1>Strength is a quiet kind of confidence.</h1>
+      <p class="lede">A small club with premium equipment, calm locker rooms and hot pilates, built around feeling well in every part of your life.</p>
+      <dl>
+        <dt>Membership</dt><dd>$150 per month, limited to 250 members</dd>
+        <dt>Hot pilates</dt><dd>Small classes, weekdays and weekends</dd>
+        <dt>Personal training</dt><dd>Optional add-on: one session a month</dd>
+        <dt>Hours</dt><dd>Weekdays 5:30 am to 9 pm</dd>
+      </dl>
+    </section>
+
+    <aside class="chat" aria-label="Chat with Riley">
+      <h2>Message Riley</h2>
+      <p>Riley is our head coach. Ask about your week, classes or your plan.</p>
+
+      <!-- Atonom chat embed for Riley -->
+      <iframe
+        title="Chat with Riley"
+        src="https://app.getsignals.ai/api/core/web/chat_client/index?variant=1&ce_id=1947&p=dc92f2be6fc1a708d6636795db0d7b3985d64d2b"
+      ></iframe>
+    </aside>
+  </main>
+  <footer>Stelle Athletic Club is a fictional club created for an IS 111 class project. All members and numbers are made up.</footer>
+</body>
+</html>
