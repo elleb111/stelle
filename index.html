@@ -99,29 +99,13 @@
 
     <aside class="chat" aria-label="Chat with Riley">
       <h2>Message Riley</h2>
-      <p>Riley is our head coach. Ask about your week, classes or your plan.</p>
+      <p>Riley is our head coach. Tap the chat bubble in the corner to ask about your week, classes or your plan.</p>
 
-      <button id="chat-with-riley" class="chat-btn" type="button">Chat with Riley</button>
     </aside>
   </main>
   <footer>Stelle Athletic Club is a fictional club created for an IS 111 class project. All members and numbers are made up.</footer>
   <!-- Atonom main script (loads the chat) -->
   <script src='https://app.getsignals.ai/chat-client/chat-loader.js?p=dc92f2be6fc1a708d6636795db0d7b3985d64d2b' defer></script>
 
-  <!-- Opens Riley when the button is clicked. Change 1947 if Atonom shows a different number for Riley. -->
-  <script>
-    const RILEY_ID = 1947;
-    const buttonList = ["chat-with-riley"];
-    buttonList.forEach(function (id) {
-      const elem = document.getElementById(id);
-      if (elem) {
-        elem.addEventListener("click", () => {
-          if (window.ChatFunnels) {
-            window.ChatFunnels._internal.loadBot(RILEY_ID);
-          }
-        });
-      }
-    });
-  </script>
 </body>
 </html>
