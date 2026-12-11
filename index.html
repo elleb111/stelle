@@ -9,17 +9,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --stone: #e8ebe9;
-    --ink: #12302e;
-    --ink-soft: #3d5755;
-    --champagne: #a98d5c;
-    --paper: #f7f8f6;
+    --stone: #f1ebe3;
+    --ink: #2a2625;
+    --ink-soft: #5e5651;
+    --champagne: #b97f76;
+    --paper: #2a2625;
     color-scheme: light;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body {
-    background: var(--stone);
+    background: linear-gradient(165deg, #f8f4ee 0%, var(--stone) 60%, #e9e1d6 100%) fixed;
+    background-color: var(--stone);
     color: var(--ink);
     font-family: "Jost", "Helvetica Neue", Arial, sans-serif;
     font-weight: 300;
@@ -56,7 +57,8 @@
   dd { margin: 0; color: var(--ink-soft); }
   .chat {
     background: var(--paper);
-    border: 1px solid #cfd6d3;
+    color: #f4ede6;
+    border: 1px solid var(--paper);
     border-radius: 6px;
     padding: 20px 20px 12px;
   }
@@ -66,8 +68,14 @@
     font-size: 1.5rem;
     margin: 0 0 4px;
   }
-  .chat p { margin: 0 0 14px; color: var(--ink-soft); font-size: 0.95rem; }
-  .chat iframe { display: block; width: 100%; height: 620px; border: none; border-radius: 4px; background: #fff; }
+  .chat p { margin: 0 0 14px; color: #d8cfc8; font-size: 0.95rem; }
+  .chat-btn {
+    font: inherit; font-weight: 500; font-size: 1rem;
+    background: #e2aca5; color: #2a2625;
+    border: 0; border-radius: 4px; padding: 14px 22px; cursor: pointer;
+  }
+  .chat-btn:hover { background: #ecbdb7; }
+  .chat-btn:focus-visible { outline: 3px solid #f4ede6; outline-offset: 3px; }
   footer { max-width: 1120px; margin: 0 auto; padding: 0 28px 40px; font-size: 0.85rem; color: var(--ink-soft); }
   @media (max-width: 860px) {
     .wrap { grid-template-columns: 1fr; gap: 40px; padding-top: 32px; }
@@ -79,8 +87,8 @@
   <main class="wrap">
     <section>
       <p class="brand">Stelle<span> Athletic Club</span></p>
-      <h1>Strength is a quiet kind of confidence.</h1>
-      <p class="lede">A small club with premium equipment, calm locker rooms and hot pilates, built around feeling well in every part of your life.</p>
+      <h1>The best investment you’ll make is you.</h1>
+      <p class="lede">A small club with premium equipment, luxury locker rooms and hot pilates, built around feeling well in every part of your life.</p>
       <dl>
         <dt>Membership</dt><dd>$150 per month, limited to 250 members</dd>
         <dt>Hot pilates</dt><dd>Small classes, weekdays and weekends</dd>
@@ -93,13 +101,27 @@
       <h2>Message Riley</h2>
       <p>Riley is our head coach. Ask about your week, classes or your plan.</p>
 
-      <!-- Atonom chat embed for Riley -->
-      <iframe
-        title="Chat with Riley"
-        src="https://app.getsignals.ai/api/core/web/chat_client/index?variant=1&ce_id=1947&p=dc92f2be6fc1a708d6636795db0d7b3985d64d2b"
-      ></iframe>
+      <button id="chat-with-riley" class="chat-btn" type="button">Chat with Riley</button>
     </aside>
   </main>
   <footer>Stelle Athletic Club is a fictional club created for an IS 111 class project. All members and numbers are made up.</footer>
+  <!-- Atonom main script (loads the chat) -->
+  <script src='https://app.getsignals.ai/chat-client/chat-loader.js?p=dc92f2be6fc1a708d6636795db0d7b3985d64d2b' defer></script>
+
+  <!-- Opens Riley when the button is clicked. Change 1947 if Atonom shows a different number for Riley. -->
+  <script>
+    const RILEY_ID = 1947;
+    const buttonList = ["chat-with-riley"];
+    buttonList.forEach(function (id) {
+      const elem = document.getElementById(id);
+      if (elem) {
+        elem.addEventListener("click", () => {
+          if (window.ChatFunnels) {
+            window.ChatFunnels._internal.loadBot(RILEY_ID);
+          }
+        });
+      }
+    });
+  </script>
 </body>
 </html>
